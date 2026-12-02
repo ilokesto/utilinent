@@ -2,7 +2,9 @@
 
 Run `pnpm lint:jsdoc`. The pinned TypeScript compiler checks every runtime
 export in `src`, not just package barrels. `pnpm test:tooling` runs the checker
-and its fixture tests, so `pnpm test` and Verify CI enforce the same contract.
+and its fixture tests, plus a check that emitted declarations retain their
+runtime API documentation. Run `pnpm build` before standalone `pnpm test:tooling`.
+`pnpm test` and Verify CI enforce the same contract.
 The CLI defaults to the current working directory. For another worktree, run
 `node scripts/check-jsdoc.mjs /path/to/worktree` (or `pnpm lint:jsdoc /path/to/worktree`).
 Alternatively, use `node scripts/check-jsdoc.mjs --project /path/to/tsconfig.json`;
