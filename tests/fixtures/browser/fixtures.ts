@@ -168,7 +168,7 @@ export const test = base.extend<{ app: BrowserHarness }, { origin: string }>({
       // Attaching without defaults preserves real activation/visibility instead.
       browser = await chromium.connectOverCDP(endpoint, { noDefaults: true });
       const context = browser.contexts()[0];
-      const page = context.pages()[0];
+      const page = context.pages()[0] ?? await context.waitForEvent("page", { timeout: 10_000 });
       if (viewport) { await page.setViewportSize(viewport); }
       app = new BrowserHarness(page, origin, testInfo);
       const harness = app;

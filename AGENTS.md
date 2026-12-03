@@ -1,6 +1,9 @@
 # @ilokesto/utilinent
 
-This standalone repository owns the public `@ilokesto/utilinent` package. Use Node.js 24.22.1 and pnpm 10.17.1.
+Run `pnpm check` for the CI quality gate (typecheck, then the full test suite).
+Use `pnpm test:watch` for unit-test development.
+
+This standalone repository owns the public `@ilokesto/utilinent` package. Use Node.js 24.22.1 and the pnpm version pinned in `package.json`.
 
 - Preserve the published 1.3.0 version, `.` and `./hooks` exports, React peer range, source, tests, React 18 fixture, and React 19 declaration fixtures.
 - Other ilokesto libraries are registry dependencies pinned by the frozen lock. Only this library and private workspaces inside this repository may use workspace links.
